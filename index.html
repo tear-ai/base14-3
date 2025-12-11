@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<canvas id="myCanvas" width="500" height="400" style="border:1px solid black;"></canvas>
+
+<script>
+
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+const circles = [
+    {x: 80,  y: 70,  r: 30, color: "red"},
+    {x: 200, y: 120, r: 40, color: "blue"},
+    {x: 350, y: 90,  r: 25, color: "green"},
+    {x: 150, y: 250, r: 35, color: "orange"},
+    {x: 300, y: 300, r: 45, color: "purple"}
+];
+function drawCircle(c) {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fillStyle = c.color;
+    ctx.fill();
+}
+circles.forEach(drawCircle);
+</script>
+</body>
+</html>
